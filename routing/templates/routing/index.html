@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Mapper - Premium Route Optimizer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+     
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/routing/css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Results Panel -->
+        <div class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-route"></i>
+                <h1>Route Mapper</h1>
+            </div>
+            
+            <div class="search-box">
+                <form id="routeForm">
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot start-icon"></i>
+                        <input type="text" id="startLocation" placeholder="Start Location (e.g. New York)" required>
+                    </div>
+                    
+                    <div class="connector-line"></div>
+                    
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot end-icon"></i>
+                        <input type="text" id="endLocation" placeholder="End Location (e.g. Chicago)" required>
+                    </div>
+                    
+                    <button type="submit" id="calculateBtn">
+                        <span class="btn-text">Calculate Route</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                    <div id="error-message" class="error-msg hidden"></div>
+                </form>
+            </div>
+            
+            <div id="results-panel" class="results-panel hidden">
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="label">Distance</span>
+                        <span class="value" id="totalDistance">--</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Fuel Cost</span>
+                        <span class="value cost" id="totalCost">--</span>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Fuel Stops</h3>
+                <div class="fuel-stops-list" id="fuelStopsList">
+                    <!-- Fuel stops will be injected here -->
+                    <div class="empty-state">
+                        No fuel stops needed for this route.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Powered by OSRM & OpenStreetMap</p>
+            </div>
+        </div>
+        
+        <!-- Map Container -->
+        <div id="map" class="map-container"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+     
+    <!-- Custom JS -->
+    <script src="/static/routing/js/script.js"></script>
+</body>
+</html>
